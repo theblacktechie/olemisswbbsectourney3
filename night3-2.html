@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dictate &amp; Disrupt · Night 3 · Ole Miss vs Texas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #F7F7F5; color: #14213D; }
+
+.top-band {
+  background: #14213D;
+  padding: 10px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e8e8e8;
+}
+.top-band-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #fff;
+  text-transform: uppercase;
+}
+.red-rule { height: 3px; background: #CE1126; }
+
+.page-wrap { max-width: 680px; margin: 0 auto; }
+
+.series-nav {
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.series-pill {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-family: 'Inter', sans-serif;
+}
+.series-pill.inactive { background: #f0f0f0; color: #888; }
+.series-pill.active { background: #14213D; color: #fff; }
+
+.bracket-bar {
+  background: #fff;
+  padding: 10px 20px;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+}
+.bp {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bp.win { background: #E8F5E9; color: #2E7D32; border: 1px solid #c8e6c9; }
+.bp.loss { background: #FDECEA; color: #c62828; border: 1px solid #ffcdd2; }
+.bp.end { background: #f0f0f0; color: #888; font-size: 8px; }
+.bracket-arrow { color: #bbb; font-size: 11px; flex-shrink: 0; }
+
+/* HERO */
+.hero { background: #fff; padding: 28px 24px 0; text-align: center; }
+.hero-eyebrow { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+.badge-red { background: #CE1126; color: #fff; }
+.badge-loss { background: #FDECEA; color: #c62828; border: 1px solid #ffcdd2; }
+.hero-headline {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #14213D;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+.hero-subhead {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* SCORE BAND */
+.score-band {
+  background: #fff;
+  margin: 0 -24px;
+  padding: 18px 24px 14px;
+  border-top: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e8e8e8;
+  text-align: center;
+}
+.score-band-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.score-team {
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.score-num {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+}
+.score-num.om { color: #CE1126; }
+.score-num.tx { color: #D4956A; }
+.score-mid { text-align: center; }
+.score-status {
+  font-size: 11px;
+  font-weight: 700;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.score-detail {
+  font-size: 9px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 3px;
+}
+
+.q-table { width: 100%; border-collapse: collapse; max-width: 260px; margin: 0 auto; }
+.q-table th {
+  font-size: 9px;
+  font-weight: 600;
+  color: #888;
+  text-align: center;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.q-table th:first-child { text-align: left; }
+.q-table td {
+  font-size: 12px;
+  font-weight: 600;
+  color: #444;
+  text-align: center;
+  padding: 4px 8px;
+}
+.q-table td:first-child {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.q-total-om { font-weight: 900 !important; color: #CE1126 !important; }
+.q-total-tx { font-weight: 900 !important; color: #D4956A !important; }
+
+/* KEY STATS STRIP */
+.ks-strip {
+  display: flex;
+  border-top: 1px solid #e8e8e8;
+  margin: 0 -24px;
+  background: #fff;
+}
+.ks-item {
+  flex: 1;
+  padding: 14px 6px;
+  text-align: center;
+  border-right: 1px solid #e8e8e8;
+}
+.ks-item:last-child { border-right: none; }
+.ks-val {
+  font-size: 18px;
+  font-weight: 900;
+  color: #14213D;
+  margin-bottom: 3px;
+}
+.ks-lbl {
+  font-size: 8px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+/* HERO QUOTE */
+.hero-quote {
+  background: #FEF2F2;
+  border-left: 3px solid #CE1126;
+  padding: 14px 24px;
+  margin: 0 -24px;
+}
+.hq-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #14213D;
+  line-height: 1.5;
+  font-style: italic;
+  margin-bottom: 5px;
+}
+.hq-attr {
+  font-size: 10px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* TABS */
+.tab-nav {
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  border-top: 1px solid #e8e8e8;
+  padding: 0 24px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-btn {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 14px 16px 12px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: 'Inter', sans-serif;
+}
+.tab-btn.active { color: #CE1126; border-bottom-color: #CE1126; }
+
+/* ACT PANELS */
+.act-panel { display: none; padding: 24px; background: #fff; border-bottom: 1px solid #e8e8e8; text-align: center; }
+.act-panel.active { display: block; }
+.act-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #CE1126;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.act-headline {
+  font-size: 20px;
+  font-weight: 900;
+  color: #14213D;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.act-body {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.65;
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+/* SECTION LABEL */
+.sec-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e8e8e8;
+  padding-bottom: 6px;
+  text-align: left;
+}
+
+/* Q VISUAL */
+.q-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.qv-col { text-align: center; }
+.qv-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+}
+.qv-bars {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  align-items: flex-end;
+  height: 64px;
+}
+.qv-bar { width: 18px; border-radius: 2px 2px 0 0; }
+.qv-scores {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 5px;
+}
+.qv-score {
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  text-align: center;
+}
+
+/* BAR ROWS */
+.bar-row { margin-bottom: 16px; }
+.bar-row-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+.bar-row-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.bar-vals { display: flex; gap: 14px; }
+.bv-om { font-size: 11px; font-weight: 700; color: #CE1126; }
+.bv-tx { font-size: 11px; font-weight: 700; color: #D4956A; }
+.bar-track {
+  height: 5px;
+  background: #f0f0f0;
+  border-radius: 2px;
+  position: relative;
+  margin-bottom: 3px;
+  overflow: hidden;
+}
+.bar-fill {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  border-radius: 2px;
+}
+.bf-om { background: #CE1126; }
+.bf-tx { background: #D4956A; }
+.bar-legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+}
+.bl-item { display: flex; align-items: center; gap: 5px; font-size: 9px; color: #888; }
+.bl-dot { width: 8px; height: 8px; border-radius: 1px; }
+
+/* CALLOUT */
+.callout {
+  background: #FEF2F2;
+  border-left: 3px solid #CE1126;
+  padding: 13px 15px;
+  margin-bottom: 20px;
+  border-radius: 0 4px 4px 0;
+}
+.callout.navy { background: #f0f3f8; border-left-color: #14213D; }
+.callout-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: #CE1126;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.callout-num.navy { color: #14213D; }
+.callout-desc { font-size: 12px; color: #444; line-height: 1.45; }
+.callout-desc strong { color: #14213D; font-weight: 700; }
+
+/* PULL QUOTE */
+.pull-quote {
+  background: #FEF2F2;
+  border-left: 3px solid #CE1126;
+  padding: 14px 16px;
+  margin: 0 0 20px;
+  border-radius: 0 4px 4px 0;
+}
+.pq-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #14213D;
+  line-height: 1.55;
+  font-style: italic;
+  margin-bottom: 6px;
+}
+.pq-attr {
+  font-size: 10px;
+  color: #888;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* PLAYER CARDS */
+.player-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.player-card {
+  background: #F7F7F5;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  padding: 14px;
+}
+.pc-tag {
+  font-size: 8px;
+  font-weight: 700;
+  color: #CE1126;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.pc-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #14213D;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.pc-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.pc-stat-val {
+  font-size: 16px;
+  font-weight: 900;
+  color: #14213D;
+  line-height: 1;
+}
+.pc-stat-val.red { color: #CE1126; }
+.pc-stat-lbl {
+  font-size: 8px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 1px;
+}
+.pc-note { font-size: 10px; color: #888; line-height: 1.45; margin-top: 6px; }
+
+/* ARC GRID */
+.arc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.arc-card {
+  background: #F7F7F5;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  padding: 12px;
+  text-align: center;
+}
+.arc-card.dim { opacity: 0.7; }
+.arc-night {
+  font-size: 8px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 3px;
+}
+.arc-opp { font-size: 9px; font-weight: 600; color: #444; margin-bottom: 8px; }
+.arc-score { font-size: 18px; font-weight: 900; color: #14213D; line-height: 1; }
+.arc-score.grey { color: #999; }
+.arc-result {
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+.arc-result.win { color: #2E7D32; }
+.arc-result.loss { color: #c62828; }
+
+/* BOX SCORE */
+.bs-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 22px;
+}
+.bs-team-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 18px 0 8px;
+}
+.bs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+  min-width: 580px;
+}
+.bs-table thead th {
+  background: #14213D;
+  color: rgba(255,255,255,0.65);
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 7px 7px;
+  text-align: left;
+  white-space: nowrap;
+}
+.bs-table tbody tr { border-bottom: 1px solid #f0f0f0; }
+.bs-table tbody tr.alt { background: #fafafa; }
+.bs-table tbody td { padding: 6px 7px; color: #444; white-space: nowrap; }
+.bs-table tbody td:first-child {
+  font-weight: 600;
+  color: #14213D;
+  min-width: 130px;
+}
+.bs-table tbody tr.starter td:first-child::after {
+  content: '*';
+  color: #CE1126;
+  font-size: 8px;
+  vertical-align: super;
+  margin-left: 1px;
+}
+.bs-table tfoot td {
+  padding: 7px 7px;
+  font-weight: 800;
+  color: #14213D;
+  border-top: 2px solid #14213D;
+  background: #f0f0f0;
+  white-space: nowrap;
+}
+
+.bs-table.texas thead th { background: #D4956A; }
+.bs-table.texas tfoot td { border-top-color: #D4956A; }
+
+/* CLOSING */
+.closing { font-size: 13px; color: #444; line-height: 1.65; }
+.closing strong { color: #14213D; }
+
+/* FOOTER */
+.footer {
+  background: #14213D;
+  padding: 12px 20px;
+  text-align: center;
+}
+.footer-line {
+  font-size: 10px;
+  color: #fff;
+  line-height: 1.85;
+  display: block;
+}
+.footer-line.muted {
+  color: rgba(255,255,255,0.45);
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .hero-headline { font-size: 21px; }
+  .score-num { font-size: 34px; }
+  .ks-val { font-size: 15px; }
+  .ks-lbl { font-size: 7px; }
+  .q-visual { gap: 3px; }
+  .qv-bar { width: 14px; }
+  .qv-score { font-size: 9px; width: 14px; }
+  .hero-subhead { max-width: 100%; }
+  .tab-btn { font-size: 10px; padding: 12px 12px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAND -->
+<div class="top-band">
+  <span class="top-band-kicker">SEC Tournament · Semifinals · March 7, 2026 · Bon Secours Wellness Arena · Greenville, S.C.</span>
+</div>
+
+<!-- SERIES NAV -->
+<div style="background:#fff;border-bottom:1px solid #e8e8e8;">
+  <div class="page-wrap">
+    <div class="series-nav">
+      <a href="https://theblacktechie.github.io/olemisswbbsectourney1/" class="series-pill inactive">Night 1 · vs Auburn</a>
+      <a href="https://theblacktechie.github.io/olemisswbbsectourney2/" class="series-pill inactive">Night 2 · vs Vanderbilt</a>
+      <span class="series-pill active">Night 3 · vs Texas</span>
+    </div>
+  </div>
+</div>
+
+<!-- BRACKET BAR -->
+<div style="background:#fff;border-bottom:1px solid #e8e8e8;">
+  <div class="page-wrap">
+    <div class="bracket-bar">
+      <span class="bp win">R1 · Auburn W 73-57</span>
+      <span class="bracket-arrow">›</span>
+      <span class="bp win">QF · Vanderbilt W 89-78</span>
+      <span class="bracket-arrow">›</span>
+      <span class="bp loss">SF · Texas L 68-81</span>
+      <span class="bracket-arrow">›</span>
+      <span class="bp end">Next: NCAA Tournament</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div style="background:#fff;border-bottom:1px solid #e8e8e8;">
+<div class="page-wrap">
+<div class="hero">
+  <div class="hero-eyebrow">
+    <span class="badge badge-red">SEC Tournament · Semifinals</span>
+    <span class="badge badge-loss">Eliminated · Night 3</span>
+  </div>
+  <div style="font-size:22px;font-weight:900;color:#14213D;letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:6px;margin-top:8px;">Dictate &amp; Disrupt</div>
+  <h1 class="hero-headline">The Run Ends in Greenville</h1>
+  <p class="hero-subhead">Three nights. Two dominant wins. Texas proved too much in the semifinals, but Ole Miss showed exactly who they are and who they are becoming.</p>
+
+  <!-- Score band -->
+  <div class="score-band">
+    <div class="score-band-main">
+      <div>
+        <div class="score-team">Ole Miss</div>
+        <div class="score-num om">68</div>
+      </div>
+      <div class="score-mid">
+        <div class="score-status">Final</div>
+        <div class="score-detail">March 7, 2026</div>
+        <div class="score-detail">Bon Secours Wellness Arena</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="score-team" style="text-align:right;">Texas</div>
+        <div class="score-num tx">81</div>
+      </div>
+    </div>
+    <table class="q-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Q1</th>
+          <th>Q2</th>
+          <th>Q3</th>
+          <th>Q4</th>
+          <th>T</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ole Miss</td>
+          <td>16</td><td>16</td><td>23</td><td>13</td>
+          <td class="q-total-om">68</td>
+        </tr>
+        <tr>
+          <td>Texas</td>
+          <td>22</td><td>20</td><td>15</td><td>24</td>
+          <td class="q-total-tx">81</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Key stats strip -->
+  <div class="ks-strip">
+    <div class="ks-item">
+      <div class="ks-val">39.7%</div>
+      <div class="ks-lbl">OM FG%</div>
+    </div>
+    <div class="ks-item">
+      <div class="ks-val">51.7%</div>
+      <div class="ks-lbl">TEX FG%</div>
+    </div>
+    <div class="ks-item">
+      <div class="ks-val">29</div>
+      <div class="ks-lbl">Booker PTS</div>
+    </div>
+    <div class="ks-item">
+      <div class="ks-val">100%</div>
+      <div class="ks-lbl">OM FT%</div>
+    </div>
+  </div>
+
+
+</div>
+</div>
+</div>
+
+<!-- TABS -->
+<div class="page-wrap">
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showAct('act1',this)">Act I · Dictate</button>
+  <button class="tab-btn" onclick="showAct('act2',this)">Act II · Disrupt</button>
+  <button class="tab-btn" onclick="showAct('act3',this)">Act III · The Run</button>
+</div>
+
+<!-- ACT I -->
+<div id="act1" class="act-panel active">
+  <div class="act-label">Act I · Dictate</div>
+  <h2 class="act-headline">Texas Set the Tone From Tip</h2>
+  <p class="act-body">Ole Miss trailed every quarter but one. Texas shot 51.7% from the field and went 4-8 from three (50.0%), while Ole Miss finished 5-19 from deep (26.3%). A third-quarter rally (23-15) gave the Rebels hope, but only 13 points in Q4 closed the door on the comeback.</p>
+
+  <div class="sec-label">Quarter by Quarter</div>
+  <div class="q-visual">
+    <!-- Q1: max=24, scale to 64px -->
+    <div class="qv-col">
+      <div class="qv-label">Q1</div>
+      <div class="qv-bars">
+        <div class="qv-bar" style="background:#CE1126;height:43px;"></div>
+        <div class="qv-bar" style="background:#D4956A;height:59px;"></div>
+      </div>
+      <div class="qv-scores">
+        <div class="qv-score" style="color:#CE1126;">16</div>
+        <div class="qv-score" style="color:#D4956A;">22</div>
+      </div>
+    </div>
+    <div class="qv-col">
+      <div class="qv-label">Q2</div>
+      <div class="qv-bars">
+        <div class="qv-bar" style="background:#CE1126;height:43px;"></div>
+        <div class="qv-bar" style="background:#D4956A;height:54px;"></div>
+      </div>
+      <div class="qv-scores">
+        <div class="qv-score" style="color:#CE1126;">16</div>
+        <div class="qv-score" style="color:#D4956A;">20</div>
+      </div>
+    </div>
+    <div class="qv-col">
+      <div class="qv-label">Q3</div>
+      <div class="qv-bars">
+        <div class="qv-bar" style="background:#CE1126;height:62px;"></div>
+        <div class="qv-bar" style="background:#D4956A;height:41px;"></div>
+      </div>
+      <div class="qv-scores">
+        <div class="qv-score" style="color:#CE1126;">23</div>
+        <div class="qv-score" style="color:#D4956A;">15</div>
+      </div>
+    </div>
+    <div class="qv-col">
+      <div class="qv-label">Q4</div>
+      <div class="qv-bars">
+        <div class="qv-bar" style="background:#CE1126;height:35px;"></div>
+        <div class="qv-bar" style="background:#D4956A;height:64px;"></div>
+      </div>
+      <div class="qv-scores">
+        <div class="qv-score" style="color:#CE1126;">13</div>
+        <div class="qv-score" style="color:#D4956A;">24</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Shooting Efficiency</div>
+
+  <div class="bar-row">
+    <div class="bar-row-hdr">
+      <span class="bar-row-lbl">Field Goal %</span>
+      <div class="bar-vals"><span class="bv-om">39.7%</span><span class="bv-tx">51.7%</span></div>
+    </div>
+    <div class="bar-track"><div class="bar-fill bf-om" style="width:39.7%;"></div></div>
+    <div class="bar-track"><div class="bar-fill bf-tx" style="width:51.7%;"></div></div>
+  </div>
+
+  <div class="bar-row">
+    <div class="bar-row-hdr">
+      <span class="bar-row-lbl">3-Point %</span>
+      <div class="bar-vals"><span class="bv-om">26.3%</span><span class="bv-tx">50.0%</span></div>
+    </div>
+    <div class="bar-track"><div class="bar-fill bf-om" style="width:26.3%;"></div></div>
+    <div class="bar-track"><div class="bar-fill bf-tx" style="width:50%;"></div></div>
+  </div>
+
+  <div class="bar-row">
+    <div class="bar-row-hdr">
+      <span class="bar-row-lbl">Free Throw %</span>
+      <div class="bar-vals"><span class="bv-om">100%</span><span class="bv-tx">85.0%</span></div>
+    </div>
+    <div class="bar-track"><div class="bar-fill bf-om" style="width:100%;"></div></div>
+    <div class="bar-track"><div class="bar-fill bf-tx" style="width:85%;"></div></div>
+  </div>
+
+  <div class="bar-legend">
+    <div class="bl-item"><div class="bl-dot" style="background:#CE1126;"></div> Ole Miss</div>
+    <div class="bl-item"><div class="bl-dot" style="background:#D4956A;"></div> Texas</div>
+  </div>
+
+  <div class="callout" style="margin-top:20px;">
+    <div class="callout-num">13</div>
+    <div class="callout-desc"><strong>Ole Miss scored 13 points in Q4.</strong> After cutting it to a 7-point game through three quarters, the Rebels went cold at the worst moment. Texas outscored them 24-13 in the final frame to seal the win.</div>
+  </div>
+</div>
+
+<!-- ACT II -->
+<div id="act2" class="act-panel">
+  <div class="act-label">Act II · Disrupt</div>
+  <h2 class="act-headline">Ole Miss Had No Answer for Booker</h2>
+  <p class="act-body">Madison Booker exposed every defensive scheme Ole Miss threw at her. She finished with 29 points on 13-20 shooting (65%), 11 rebounds, and 5 assists. Ole Miss allowed Texas to convert 42 points in the paint and gave up 21 assists on 30 made baskets. Texas moved the ball freely all night. The Rebels fought on the glass, winning the offensive rebounding battle 14-11 and outscoring Texas's bench 32-25, but they could not generate the stops needed to overcome Booker's dominance.</p>
+
+  <div class="callout">
+    <div class="callout-num">29</div>
+    <div class="callout-desc"><strong>Madison Booker's final line:</strong> 29 pts · 13-20 FG (65.0%) · 1-1 3FG · 2-2 FT · 11 REB · 5 AST.<br><br>The most complete individual performance of the tournament.</div>
+  </div>
+
+  <div class="sec-label">Battle Inside</div>
+
+  <div class="bar-row">
+    <div class="bar-row-hdr">
+      <span class="bar-row-lbl">Paint Points</span>
+      <div class="bar-vals"><span class="bv-om">30</span><span class="bv-tx">42</span></div>
+    </div>
+    <div class="bar-track"><div class="bar-fill bf-om" style="width:71.4%;"></div></div>
+    <div class="bar-track"><div class="bar-fill bf-tx" style="width:100%;"></div></div>
+  </div>
+
+  <div class="bar-row">
+    <div class="bar-row-hdr">
+      <span class="bar-row-lbl">Assists</span>
+      <div class="bar-vals"><span class="bv-om">7</span><span class="bv-tx">21</span></div>
+    </div>
+    <div class="bar-track"><div class="bar-fill bf-om" style="width:33.3%;"></div></div>
+    <div class="bar-track"><div class="bar-fill bf-tx" style="width:100%;"></div></div>
+  </div>
+
+  <div class="bar-row">
+    <div class="bar-row-hdr">
+      <span class="bar-row-lbl">Offensive Rebounds</span>
+      <div class="bar-vals"><span class="bv-om">14</span><span class="bv-tx">11</span></div>
+    </div>
+    <div class="bar-track"><div class="bar-fill bf-om" style="width:100%;"></div></div>
+    <div class="bar-track"><div class="bar-fill bf-tx" style="width:78.6%;"></div></div>
+  </div>
+
+  <div class="bar-row">
+    <div class="bar-row-hdr">
+      <span class="bar-row-lbl">2nd Chance Points</span>
+      <div class="bar-vals"><span class="bv-om">17</span><span class="bv-tx">15</span></div>
+    </div>
+    <div class="bar-track"><div class="bar-fill bf-om" style="width:100%;"></div></div>
+    <div class="bar-track"><div class="bar-fill bf-tx" style="width:88.2%;"></div></div>
+  </div>
+
+  <div class="bar-row">
+    <div class="bar-row-hdr">
+      <span class="bar-row-lbl">Bench Points</span>
+      <div class="bar-vals"><span class="bv-om">32</span><span class="bv-tx">25</span></div>
+    </div>
+    <div class="bar-track"><div class="bar-fill bf-om" style="width:100%;"></div></div>
+    <div class="bar-track"><div class="bar-fill bf-tx" style="width:78.1%;"></div></div>
+  </div>
+
+  <div class="bar-legend">
+    <div class="bl-item"><div class="bl-dot" style="background:#CE1126;"></div> Ole Miss</div>
+    <div class="bl-item"><div class="bl-dot" style="background:#D4956A;"></div> Texas</div>
+  </div>
+
+  <div class="callout navy" style="margin-top:20px;">
+    <div class="callout-num navy">21</div>
+    <div class="callout-desc"><strong>Texas recorded 21 assists to Ole Miss's 7.</strong> That ball movement disparity reflects two teams executing at very different levels of their offensive system on the same night.</div>
+  </div>
+</div>
+
+<!-- ACT III -->
+<div id="act3" class="act-panel">
+  <div class="act-label">Act III · The Run</div>
+  <h2 class="act-headline">Three Nights. The Run Is Done.</h2>
+  <p class="act-body">Ole Miss wins two games in Greenville and pushes a top Texas program in the semifinals. McMahon led the tournament from start to finish. DeShields emerged in Night 3 with 20 points on 72.7% shooting. The 2025 SEC Tournament is over. The work continues.</p>
+
+  <div class="sec-label">Tournament Scoring Arc</div>
+  <div class="arc-grid">
+    <div class="arc-card">
+      <div class="arc-night">Night 1</div>
+      <div class="arc-opp">vs Auburn</div>
+      <div class="arc-score">73</div>
+      <div class="arc-result win">Win · 73-57</div>
+    </div>
+    <div class="arc-card">
+      <div class="arc-night">Night 2</div>
+      <div class="arc-opp">vs Vanderbilt</div>
+      <div class="arc-score">89</div>
+      <div class="arc-result win">Win · 89-78</div>
+    </div>
+    <div class="arc-card dim">
+      <div class="arc-night">Night 3</div>
+      <div class="arc-opp">vs Texas</div>
+      <div class="arc-score grey">68</div>
+      <div class="arc-result loss">Loss · 68-81</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Night 3 Standouts</div>
+  <div class="player-grid">
+    <div class="player-card">
+      <div class="pc-tag">Night 3 Standout</div>
+      <div class="pc-name">Cotie McMahon</div>
+      <div class="pc-stats">
+        <div><div class="pc-stat-val red">20</div><div class="pc-stat-lbl">PTS</div></div>
+        <div><div class="pc-stat-val">7-13</div><div class="pc-stat-lbl">FG</div></div>
+        <div><div class="pc-stat-val">5-5</div><div class="pc-stat-lbl">FT</div></div>
+        <div><div class="pc-stat-val">4</div><div class="pc-stat-lbl">REB</div></div>
+      </div>
+      <div class="pc-note">53.8% FG · 100% FT · Tournament engine, all three nights</div>
+    </div>
+    <div class="player-card">
+      <div class="pc-tag">Night 3 Standout</div>
+      <div class="pc-name">Denim DeShields</div>
+      <div class="pc-stats">
+        <div><div class="pc-stat-val red">20</div><div class="pc-stat-lbl">PTS</div></div>
+        <div><div class="pc-stat-val">8-11</div><div class="pc-stat-lbl">FG</div></div>
+        <div><div class="pc-stat-val">5</div><div class="pc-stat-lbl">AST</div></div>
+        <div><div class="pc-stat-val">2-3</div><div class="pc-stat-lbl">3FG</div></div>
+      </div>
+      <div class="pc-note">72.7% FG · Night 3 co-leader · Best tournament performance</div>
+    </div>
+    <div class="player-card">
+      <div class="pc-tag">Night 3 Standout</div>
+      <div class="pc-name">Christeen Iwuala</div>
+      <div class="pc-stats">
+        <div><div class="pc-stat-val red">12</div><div class="pc-stat-lbl">PTS</div></div>
+        <div><div class="pc-stat-val">5-10</div><div class="pc-stat-lbl">FG</div></div>
+        <div><div class="pc-stat-val">8</div><div class="pc-stat-lbl">REB</div></div>
+        <div><div class="pc-stat-val">4</div><div class="pc-stat-lbl">OR</div></div>
+      </div>
+      <div class="pc-note">50.0% FG · 4 offensive rebounds · Physical presence</div>
+    </div>
+    <div class="player-card">
+      <div class="pc-tag">Night 3 Standout</div>
+      <div class="pc-name">Latasha Lattimore</div>
+      <div class="pc-stats">
+        <div><div class="pc-stat-val red">10</div><div class="pc-stat-lbl">PTS</div></div>
+        <div><div class="pc-stat-val">3-9</div><div class="pc-stat-lbl">FG</div></div>
+        <div><div class="pc-stat-val">2-6</div><div class="pc-stat-lbl">3FG</div></div>
+        <div><div class="pc-stat-val">2-2</div><div class="pc-stat-lbl">FT</div></div>
+      </div>
+      <div class="pc-note">100% FT · 31 minutes off the bench</div>
+    </div>
+  </div>
+
+
+  <!-- Box score: Ole Miss -->
+  <div class="bs-team-lbl">Box Score · Ole Miss</div>
+  <div class="bs-wrap">
+    <table class="bs-table">
+      <thead>
+        <tr>
+          <th>Player</th><th>PTS</th><th>FG</th><th>FG%</th><th>3FG</th><th>FT</th><th>REB</th><th>AST</th><th>TO</th><th>BL</th><th>ST</th><th>MIN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="starter"><td>Kaitlin Peterson</td><td>2</td><td>1-10</td><td>10.0%</td><td>0-2</td><td>0-0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>15</td></tr>
+        <tr class="starter alt"><td>Jayla Murray</td><td>2</td><td>1-1</td><td>100%</td><td>0-0</td><td>0-0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td></tr>
+        <tr class="starter"><td>Christeen Iwuala</td><td>12</td><td>5-10</td><td>50.0%</td><td>0-0</td><td>2-2</td><td>8</td><td>0</td><td>1</td><td>0</td><td>2</td><td>23</td></tr>
+        <tr class="starter alt"><td>Debreasha Powe</td><td>0</td><td>0-3</td><td>0.0%</td><td>0-1</td><td>0-0</td><td>6</td><td>0</td><td>2</td><td>2</td><td>1</td><td>29</td></tr>
+        <tr class="starter"><td>Cotie McMahon</td><td>20</td><td>7-13</td><td>53.8%</td><td>1-5</td><td>5-5</td><td>4</td><td>1</td><td>4</td><td>0</td><td>0</td><td>28</td></tr>
+        <tr class="alt"><td>Desrae Kyles</td><td>0</td><td>0-0</td><td>0.0%</td><td>0-0</td><td>0-0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
+        <tr><td>Latasha Lattimore</td><td>10</td><td>3-9</td><td>33.3%</td><td>2-6</td><td>2-2</td><td>2</td><td>0</td><td>1</td><td>1</td><td>1</td><td>31</td></tr>
+        <tr class="alt"><td>J'Adore Young</td><td>0</td><td>0-0</td><td>0.0%</td><td>0-0</td><td>0-0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
+        <tr><td>Denim DeShields</td><td>20</td><td>8-11</td><td>72.7%</td><td>2-3</td><td>2-2</td><td>0</td><td>5</td><td>2</td><td>0</td><td>1</td><td>29</td></tr>
+        <tr class="alt"><td>Tianna Thompson</td><td>2</td><td>0-6</td><td>0.0%</td><td>0-2</td><td>2-2</td><td>3</td><td>0</td><td>0</td><td>1</td><td>0</td><td>19</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>Totals</td><td>68</td><td>25-63</td><td>39.7%</td><td>5-19</td><td>13-13</td><td>30</td><td>7</td><td>13</td><td>4</td><td>6</td><td>193</td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- Box score: Texas -->
+  <div class="bs-team-lbl">Box Score · Texas</div>
+  <div class="bs-wrap">
+    <table class="bs-table texas">
+      <thead>
+        <tr>
+          <th>Player</th><th>PTS</th><th>FG</th><th>FG%</th><th>3FG</th><th>FT</th><th>REB</th><th>AST</th><th>TO</th><th>BL</th><th>ST</th><th>MIN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="starter"><td>Rori Harmon</td><td>5</td><td>2-6</td><td>33.3%</td><td>1-1</td><td>0-0</td><td>0</td><td>7</td><td>1</td><td>0</td><td>1</td><td>36</td></tr>
+        <tr class="starter alt"><td>Jordan Lee</td><td>14</td><td>6-13</td><td>46.2%</td><td>2-6</td><td>0-0</td><td>2</td><td>3</td><td>3</td><td>1</td><td>1</td><td>38</td></tr>
+        <tr class="starter"><td>Justice Carlton</td><td>3</td><td>1-6</td><td>16.7%</td><td>0-0</td><td>1-1</td><td>3</td><td>2</td><td>1</td><td>0</td><td>1</td><td>13</td></tr>
+        <tr class="starter alt"><td>Breya Cunningham</td><td>5</td><td>1-2</td><td>50.0%</td><td>0-0</td><td>3-4</td><td>3</td><td>0</td><td>0</td><td>0</td><td>1</td><td>10</td></tr>
+        <tr class="starter"><td>Madison Booker</td><td>29</td><td>13-20</td><td>65.0%</td><td>1-1</td><td>2-2</td><td>11</td><td>5</td><td>5</td><td>2</td><td>3</td><td>34</td></tr>
+        <tr class="alt"><td>Kyla Oldacre</td><td>17</td><td>4-7</td><td>57.1%</td><td>0-0</td><td>9-11</td><td>7</td><td>1</td><td>2</td><td>4</td><td>0</td><td>28</td></tr>
+        <tr><td>Bryanna Preston</td><td>4</td><td>2-2</td><td>100%</td><td>0-0</td><td>0-0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>5</td></tr>
+        <tr class="alt"><td>Ashton Judd</td><td>4</td><td>1-2</td><td>50.0%</td><td>0-0</td><td>2-2</td><td>3</td><td>2</td><td>1</td><td>1</td><td>0</td><td>26</td></tr>
+        <tr><td>Aaliyah Crump</td><td>0</td><td>0-0</td><td>0.0%</td><td>0-0</td><td>0-0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>Totals</td><td>81</td><td>30-58</td><td>51.7%</td><td>4-8</td><td>17-20</td><td>33</td><td>21</td><td>13</td><td>8</td><td>7</td><td>193</td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="closing">
+    Ole Miss finishes the 2025 SEC Tournament with two wins, an 89-point outing that ranks third in program tournament history, and a hard-fought semifinal exit against Texas.<br><br>The SEC Tournament run is over. The Big Dance is next.
+  </div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span class="footer-line">Words, concept, design and strategy by <strong>Kris E. Smith</strong></span>
+  <span class="footer-line">Data sourced from <strong>SEC Sports</strong>, <strong>ESPN</strong>, and <strong>SEC Network</strong> broadcast · Final · March 7, 2026</span>
+  <span class="footer-line muted">Ole Miss vs. Texas · Semifinals · SEC Women's Basketball Tournament</span>
+</div>
+
+<script>
+function showAct(id, btn) {
+  document.querySelectorAll('.act-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
